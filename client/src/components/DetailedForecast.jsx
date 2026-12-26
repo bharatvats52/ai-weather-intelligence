@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { CloudRain, TrendingUp, ArrowLeftRight, Loader2 } from "lucide-react";
 
-const API_BASE = import.meta.env.VITE_API_URL || "http://localhost:5000";
+const API_BASE = import.meta.env.VITE_API_URL ?? (import.meta.env.DEV ? "http://localhost:5000" : "");
 
 function toTemp(c, unit) {
   return unit === "F" ? Math.round((c * 9) / 5 + 32) : Math.round(c);
