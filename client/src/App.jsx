@@ -25,7 +25,10 @@ import DetailedForecast from "./components/DetailedForecast";
 import WeatherMap from "./components/WeatherMap";
 import SettingsView from "./components/SettingsView";
 
-const API_BASE = import.meta.env.VITE_API_URL || "http://localhost:5000";
+const API_BASE =
+  window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1"
+    ? "http://localhost:5000"
+    : "";
 
 const DEFAULT_SETTINGS = {
   unit: "C",

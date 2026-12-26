@@ -2,7 +2,10 @@ import FormattedText from "./FormattedText";
 import { useState, useRef, useEffect } from "react";
 import { Bot, Send, User, Wrench, Loader2, Mic, MicOff } from "lucide-react";
 
-const API_BASE = import.meta.env.VITE_API_URL || "http://localhost:5000";
+const API_BASE =
+  window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1"
+    ? "http://localhost:5000"
+    : "";
 
 const QUICK_PROMPTS = [
   "Will it rain in the next 12 hours?",
